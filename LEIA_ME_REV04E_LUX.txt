@@ -1,0 +1,1 @@
+Gravador Rev.04E-LUX: corrige restauração/envio de total= no customizado. Firmware Rev.03R e manifestos preservados. Publique TODOS os arquivos desta pasta no local do gravador anterior. Veja LEIA-ME.md da entrega.
