@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>SENS Installer NEXT — Distribuição CATÁLOGO2.17 | Firmware Rev.03T-CATALOGO2.17</title>
+<title>SENS Installer NEXT — Distribuição CATÁLOGO2.18 | Firmware Rev.03U-CATALOGO2.18</title>
 <script type="module" src="https://unpkg.com/esp-web-tools@10/dist/web/install-button.js?module"></script>
 <style>
 :root{font-family:Arial,sans-serif;color:#152019;background:#f4f6f5}
@@ -70,7 +70,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 </style>
 </head>
 <body>
-<header><h1>SENS INSTALLER NEXT</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">Distribuição CATÁLOGO2.17 • Firmware SENS NEXT Universal Rev.03T-CATALOGO2.17</div></header>
+<header><h1>SENS INSTALLER NEXT</h1><div>Instalação e configuração de equipamentos SENS</div><div style="margin-top:7px;font-size:.9rem;opacity:.9">Distribuição CATÁLOGO2.18 • Firmware SENS NEXT Universal Rev.03U-CATALOGO2.18</div></header>
 <main>
 <section class="card" id="preconfigCard">
 <div class="step">ETAPA 1 — CONFIGURAÇÃO DO EQUIPAMENTO</div><h2>Configure o SENS antes de instalar</h2>
@@ -94,6 +94,10 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <details class="config-group catalog-menu" data-control="s_bme680"><summary>BME680 <span class="catalog-state"></span><span class="catalog-quantity">Temperatura • Umidade • Pressão • Gás</span></summary><label class="checkitem"><input type="checkbox" id="s_bme680"> Usar BME680</label><div class="config-grid"><label>Intervalo de leitura (ms)<input id="i_be6" type="number" min="100" max="3600000" value="5000"></label></div><p class="smallnote">I²C compartilhado · <span data-pin-list="isda,iscl"></span> · <a href="#sharedI2c" data-open-i2c>Configurar barramento</a></p></details>
 <details class="config-group catalog-menu" data-control="s_bmp388"><summary>BMP388 <span class="catalog-state"></span><span class="catalog-quantity">Temperatura • Pressão</span></summary><label class="checkitem"><input type="checkbox" id="s_bmp388"> Usar BMP388</label><div class="config-grid"><label>Intervalo de leitura (ms)<input id="i_b38" type="number" min="100" max="3600000" value="5000"></label></div><p class="smallnote">I²C compartilhado · <span data-pin-list="isda,iscl"></span> · <a href="#sharedI2c" data-open-i2c>Configurar barramento</a></p></details>
 <details class="config-group catalog-menu" data-control="s_bh1750"><summary>BH1750 <span class="catalog-state"></span><span class="catalog-quantity">Iluminância</span></summary><label class="checkitem"><input type="checkbox" id="s_bh1750"> Usar BH1750</label><div class="config-grid"><label>Intervalo de leitura (ms)<input id="i_bh" type="number" min="100" max="3600000" value="5000"></label></div><p class="smallnote">I²C compartilhado · <span data-pin-list="isda,iscl"></span> · <a href="#sharedI2c" data-open-i2c>Configurar barramento</a></p></details>
+<details class="config-group catalog-menu" data-control="s_aq0"><summary>PH-4502C <span class="catalog-state"></span><span class="catalog-quantity">pH · Tensão</span></summary><label class="checkitem"><input type="checkbox" id="s_aq0"> Usar PH-4502C</label><label>Entrada analógica<select id="aq0pin"><option value="0" selected>AIN0 · ADS1115</option><option value="1">AIN1 · ADS1115</option><option value="2">AIN2 · ADS1115</option><option value="3">AIN3 · ADS1115</option><option value="32">GPIO32 · ADC1</option><option value="33">GPIO33 · ADC1</option><option value="34">GPIO34 · ADC1</option><option value="35">GPIO35 · ADC1</option><option value="36">GPIO36 · ADC1</option><option value="39">GPIO39 · ADC1</option></select></label><p class="smallnote">Use PO e GND. O módulo usa 5 V e PO pode chegar a 5 V. Instale um divisor antes do ADC, inclusive com ADS1115 a 3,3 V.</p><details class="config-group"><summary>Calibração de dois pontos</summary><p class="smallnote">Leia no Monitor a tensão na entrada já com o circuito de ligação instalado. Informe os dois pontos e grave a configuração para habilitar a conversão.</p><div class="config-grid"><label>Tampão 1 · ADC (V)<input id="aq0v0" type="number" min="0" max="4.0959" step="0.0001"></label><label>Tampão 1 (pH)<input id="aq0y0" type="number" min="0" max="14" step="0.0001" value="7" ></label><label>Tampão 2 · ADC (V)<input id="aq0v1" type="number" min="0" max="4.0959" step="0.0001"></label><label>Tampão 2 (pH)<input id="aq0y1" type="number" min="0" max="14" step="0.0001" value="4" ></label></div></details></details>
+<details class="config-group catalog-menu" data-control="s_aq1"><summary>Solo capacitivo <span class="catalog-state"></span><span class="catalog-quantity">Umidade relativa · Tensão</span></summary><label class="checkitem"><input type="checkbox" id="s_aq1"> Usar Solo capacitivo</label><label>Entrada analógica<select id="aq1pin"><option value="0">AIN0 · ADS1115</option><option value="1">AIN1 · ADS1115</option><option value="2">AIN2 · ADS1115</option><option value="3">AIN3 · ADS1115</option><option value="32" selected>GPIO32 · ADC1</option><option value="33">GPIO33 · ADC1</option><option value="34">GPIO34 · ADC1</option><option value="35">GPIO35 · ADC1</option><option value="36">GPIO36 · ADC1</option><option value="39">GPIO39 · ADC1</option></select></label><p class="smallnote">O desenho do fabricante usa Arduino. No ESP32, use a entrada indicada acima. Calibre no substrato seco e úmido.</p><details class="config-group"><summary>Calibração de dois pontos</summary><p class="smallnote">Leia no Monitor a tensão na entrada já com o circuito de ligação instalado. Informe os dois pontos e grave a configuração para habilitar a conversão.</p><div class="config-grid"><label>Solo seco · ADC (V)<input id="aq1v0" type="number" min="0" max="4.0959" step="0.0001"></label><label>Solo seco (%)<input id="aq1y0" type="number" min="0" max="100" step="0.0001" value="0" readonly></label><label>Solo úmido · ADC (V)<input id="aq1v1" type="number" min="0" max="4.0959" step="0.0001"></label><label>Solo úmido (%)<input id="aq1y1" type="number" min="0" max="100" step="0.0001" value="100" readonly></label></div></details></details>
+<details class="config-group catalog-menu" data-control="s_aq2"><summary>TDS KS0429 <span class="catalog-state"></span><span class="catalog-quantity">TDS estimado · Tensão</span></summary><label class="checkitem"><input type="checkbox" id="s_aq2"> Usar TDS KS0429</label><label>Entrada analógica<select id="aq2pin"><option value="0">AIN0 · ADS1115</option><option value="1">AIN1 · ADS1115</option><option value="2">AIN2 · ADS1115</option><option value="3">AIN3 · ADS1115</option><option value="32">GPIO32 · ADC1</option><option value="33" selected>GPIO33 · ADC1</option><option value="34">GPIO34 · ADC1</option><option value="35">GPIO35 · ADC1</option><option value="36">GPIO36 · ADC1</option><option value="39">GPIO39 · ADC1</option></select></label><p class="smallnote">O desenho do fabricante usa Arduino. Para a curva do KS0429, use a saída analógica de até 2,3 V, sem divisor. A curva usa a referência de 25 °C.</p></details>
+<details class="config-group catalog-menu" data-control="s_aq3"><summary>Turbidez <span class="catalog-state"></span><span class="catalog-quantity">Turbidez estimada · Tensão</span></summary><label class="checkitem"><input type="checkbox" id="s_aq3"> Usar Turbidez</label><label>Entrada analógica<select id="aq3pin"><option value="0">AIN0 · ADS1115</option><option value="1" selected>AIN1 · ADS1115</option><option value="2">AIN2 · ADS1115</option><option value="3">AIN3 · ADS1115</option><option value="32">GPIO32 · ADC1</option><option value="33">GPIO33 · ADC1</option><option value="34">GPIO34 · ADC1</option><option value="35">GPIO35 · ADC1</option><option value="36">GPIO36 · ADC1</option><option value="39">GPIO39 · ADC1</option></select></label><p class="smallnote">Selecione a saída analógica A. Instale um divisor antes do ADC. O desenho do fabricante usa Arduino.</p><details class="config-group"><summary>Calibração de dois pontos</summary><p class="smallnote">Leia no Monitor a tensão na entrada já com o circuito de ligação instalado. Informe os dois pontos e grave a configuração para habilitar a conversão.</p><div class="config-grid"><label>Referência 1 · ADC (V)<input id="aq3v0" type="number" min="0" max="4.0959" step="0.0001"></label><label>Referência 1 (NTU)<input id="aq3y0" type="number" min="0" max="10000" step="0.0001" value="0" ></label><label>Referência 2 · ADC (V)<input id="aq3v1" type="number" min="0" max="4.0959" step="0.0001"></label><label>Referência 2 (NTU)<input id="aq3y1" type="number" min="0" max="10000" step="0.0001" value="100" ></label></div></details></details>
 <details class="config-group catalog-menu" id="tslCatalog" data-control="s_tsl2561"><summary>TSL2561 <span class="catalog-state"></span><span class="catalog-quantity">Iluminância (lux)</span></summary><label class="checkitem"><input type="checkbox" id="s_tsl2561"> Usar TSL2561</label><div class="config-grid"><label>Endereço I²C<select id="tsladdr"><option value="41">0x29</option><option value="57" selected>0x39</option><option value="73">0x49</option></select></label></div><p class="smallnote">I²C compartilhado · <span data-pin-list="isda,iscl"></span> · <a href="#sharedI2c" data-open-i2c>Configurar barramento</a></p></details>
 <details class="config-group catalog-menu" data-control="s_apds"><summary>APDS9960 <span class="catalog-state"></span><span class="catalog-quantity">Luz • Proximidade</span></summary><label class="checkitem"><input type="checkbox" id="s_apds"> Usar APDS9960</label><div class="config-grid"><label>Intervalo de leitura (ms)<input id="i_ap" type="number" min="100" max="3600000" value="5000"></label></div><p class="smallnote">I²C compartilhado · <span data-pin-list="isda,iscl"></span> · <a href="#sharedI2c" data-open-i2c>Configurar barramento</a></p></details>
 <details class="config-group catalog-menu" data-control="s_thermok"><summary>Termopar K <span class="catalog-state"></span><span class="catalog-quantity">Temperatura</span></summary><label class="checkitem"><input type="checkbox" id="s_thermok"> Usar Termopar K</label><div class="config-grid"><label>Intervalo de leitura (ms)<input id="i_th" type="number" min="100" max="3600000" value="2000"></label></div><div class="config-grid"><label>SCK<select id="ksck"><option value="4">GPIO4</option><option value="13">GPIO13</option><option value="14">GPIO14</option><option value="16">GPIO16</option><option value="17">GPIO17</option><option value="18" selected>GPIO18</option><option value="19">GPIO19</option><option value="21">GPIO21</option><option value="22">GPIO22</option><option value="23">GPIO23</option><option value="25">GPIO25</option><option value="26">GPIO26</option><option value="27">GPIO27</option><option value="32">GPIO32</option><option value="33">GPIO33</option></select></label><label>CS<select id="kcs"><option value="4">GPIO4</option><option value="5" selected>GPIO5</option><option value="13">GPIO13</option><option value="14">GPIO14</option><option value="16">GPIO16</option><option value="17">GPIO17</option><option value="18">GPIO18</option><option value="19">GPIO19</option><option value="21">GPIO21</option><option value="22">GPIO22</option><option value="23">GPIO23</option><option value="25">GPIO25</option><option value="26">GPIO26</option><option value="27">GPIO27</option><option value="32">GPIO32</option><option value="33">GPIO33</option></select></label><label>SO<select id="kso"><option value="4">GPIO4</option><option value="13">GPIO13</option><option value="14">GPIO14</option><option value="16">GPIO16</option><option value="17">GPIO17</option><option value="18">GPIO18</option><option value="19" selected>GPIO19</option><option value="21">GPIO21</option><option value="22">GPIO22</option><option value="23">GPIO23</option><option value="25">GPIO25</option><option value="26">GPIO26</option><option value="27">GPIO27</option><option value="32">GPIO32</option><option value="33">GPIO33</option><option value="34">GPIO34</option><option value="35">GPIO35</option><option value="36">GPIO36</option><option value="39">GPIO39</option></select></label></div></details>
@@ -143,7 +147,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
   <details class="config-group" style="margin-top:12px"><summary>UART</summary>
     <div style="margin-top:12px">
       <b>UART GENÉRICA — preparação</b>
-      <div class="smallnote" style="margin-top:8px"><b>Firmware Rev.03T-CATALOGO2.17:</b> o T6613 continua funcional pelo driver UART consolidado. Os campos abaixo preparam/documentam uma futura UART genérica, mas ainda não ativam leitura científica de protocolos arbitrários no firmware.</div>
+      <div class="smallnote" style="margin-top:8px"><b>Firmware Rev.03U-CATALOGO2.18:</b> o T6613 continua funcional pelo driver UART consolidado. Os campos abaixo preparam/documentam uma futura UART genérica, mas ainda não ativam leitura científica de protocolos arbitrários no firmware.</div>
       <div class="config-grid" style="margin-top:12px">
         <label>Instrumento / modelo<input id="uart_model" placeholder="Ex.: analisador CH4"></label>
         <label>Grandeza<input id="uart_qty" placeholder="Ex.: methane"></label>
@@ -163,7 +167,7 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div id="mqConverterUnits"></div></details>
   <details class="config-group" style="margin-top:12px"><summary>ADC-I²C / ADS1115</summary>
     <label class="checkitem" style="margin-top:12px"><input type="checkbox" id="s_converter"> <b>ATIVAR CONVERSOR ADS1115</b></label>
-    <div class="warn" style="margin-top:10px"><b>Firmware Rev.03T-CATALOGO2.17:</b> ADS1115 já é operacional para CO₂/ppm. Outras grandezas podem ser selecionadas abaixo para preparar/documentar a configuração, mas só passam a ser saída científica quando o firmware ganhar o mapeamento customizado correspondente.</div>
+    <div class="warn" style="margin-top:10px"><b>Firmware Rev.03U-CATALOGO2.18:</b> ADS1115 já é operacional para CO₂/ppm. Outras grandezas podem ser selecionadas abaixo para preparar/documentar a configuração, mas só passam a ser saída científica quando o firmware ganhar o mapeamento customizado correspondente.</div>
     <div class="config-grid" style="margin-top:12px">
       <label>Instrumento / modelo<input id="conv_model" placeholder="Ex.: Telaire T8100 (metadado)"></label>
       <label>Grandeza<select id="conv_qty"><option value="co2">CO₂</option><option value="temperature">Temperatura</option><option value="humidity">Umidade</option><option value="pressure">Pressão</option><option value="methane">CH₄ / Metano</option><option value="n2o">N₂O</option><option value="flow">Vazão</option><option value="custom">Outra / personalizada</option></select></label>
@@ -198,8 +202,8 @@ details.config-group>summary{font-weight:800;color:#176b3a;cursor:pointer}
 <div class="step">ETAPA 2 — INSTALAÇÃO</div><h2>Instale o SENS</h2>
 <p class="note">O Wi‑Fi automático do ESP Web Tools está desativado nesta versão. Terminada a instalação, use a Etapa 3: ela grava automaticamente o Nome + Serial já salvos e, na mesma conexão USB, segue para a rede.</p>
 <div class="actions">
-<esp-web-install-button manifest="manifest-catalogo2-17-do-zero.json"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
-<esp-web-install-button manifest="manifest-catalogo2-17-preservar.json"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-do-zero.json"><button slot="activate">INSTALAR SENS DO ZERO</button></esp-web-install-button>
+<esp-web-install-button manifest="manifest-catalogo2-18-preservar.json"><button slot="activate">ATUALIZAR — PRESERVAR DADOS</button></esp-web-install-button>
 <div style="margin-top:8px;font-size:.88rem;line-height:1.35">
   <strong>ATUALIZAR — PRESERVAR DADOS:</strong> mantém NVS/identidade do equipamento
   (Epoch, próximo Seq e configurações). Se o gravador apresentar uma opção de apagar
@@ -671,6 +675,10 @@ const CORR_NATIVE = {
   S_BMP388:{label:"BMP388", quantities:["temperature","pressure","altitude"]},
   S_BH1750:{label:"BH1750", quantities:["illuminance"]},
   S_TSL2561:{label:"TSL2561", quantities:["Iluminância"]},
+  S_PH4502C:{label:"PH-4502C", quantities:["tensao","acidez"]},
+  S_SOIL_CAP:{label:"Solo capacitivo", quantities:["tensao","umidade_relativa_solo"]},
+  S_TDS_KS0429:{label:"TDS KS0429", quantities:["tensao","tds_estimado"]},
+  S_TURB:{label:"Turbidez", quantities:["tensao","turbidez_estimada"]},
   S_APDS9960:{label:"APDS9960", quantities:["proximity","red","green","blue","clear"]},
   S_THK:{label:"Termopar K / MAX6675", quantities:["temperature"]},
   S_CO2:{label:"T6613", quantities:["co2"]},
@@ -685,6 +693,7 @@ const CORR_Q_LABEL = {
 function enabledCorrectionSensors(){
   const a=[];
   const add=(ok,id)=>{if(ok && CORR_NATIVE[id])a.push({id,label:CORR_NATIVE[id].label,quantities:[...CORR_NATIVE[id].quantities]})};
+  ["S_PH4502C","S_SOIL_CAP","S_TDS_KS0429","S_TURB"].forEach((id,i)=>add($("s_aq"+i).checked,id));
   add($("s_dht22").checked,"S_DHT22");
   const dm=parseInt($("dsMode").value||"0",10);
   add(dm>=1,"S_DS1"); add(dm>=2,"S_DS2");
@@ -727,7 +736,7 @@ function refreshCorrectionQuantities(i,preferred=""){
   updateCorrectionPreview(i);
 }
 function wireCorrectionMenus(){
-  const ids=["s_dht22","s_t6613","s_converter","s_bmp180","s_bme280","s_bme680","s_bmp388","s_bh1750","s_tsl2561","s_apds","s_thermok","s_gps","dsMode"];
+  const ids=["s_aq0","s_aq1","s_aq2","s_aq3","s_dht22","s_t6613","s_converter","s_bmp180","s_bme280","s_bme680","s_bmp388","s_bh1750","s_tsl2561","s_apds","s_thermok","s_gps","dsMode"];
   for(const id of ids)$(id)?.addEventListener("change",refreshCorrectionMenus);
   for(let i=0;i<2;i++){
     $("c"+i+"_sid")?.addEventListener("change",()=>refreshCorrectionQuantities(i));
@@ -813,6 +822,7 @@ function restoreFull(c){
   if(!c)return;
   const V=(id,v)=>{if($(id))$(id).value=(v??"")};
   V("name",c.name||"");V("serial",c.serial||"");V("project",c.project||"");V("location",c.location||"");V("platformUrl",c.platformUrl||"");V("role",c.role||"NORMAL");V("sendSec",c.sendSec||60);$("syncPlatform").checked=c.sync!==false;
+  loadAquatic(c.aquatic);
   const z=c.sensors||{};if(z.t8100 && z.converter===undefined){z.converter=true;z.convModel=z.convModel||"Telaire T8100";}for(const [id,k] of [["s_dht22","dht22"],["s_t6613","t6613"],["s_converter","converter"],["s_bmp180","bmp180"],["s_bme280","bme280"],["s_bme680","bme680"],["s_bmp388","bmp388"],["s_bh1750","bh1750"],["s_tsl2561","tsl2561"],["s_apds","apds"],["s_thermok","thermok"],["s_gps","gps"]])$(id).checked=!!z[k];V("dsMode",z.dsMode||0);V("tsladdr",z.tslAddress||57);V("conv_model",z.convModel||"");V("conv_qty",z.convQty||"co2");V("conv_unit",z.convUnit||"ppm");V("uart_model",z.uartModel||"");V("uart_qty",z.uartQty||"");V("uart_unit",z.uartUnit||"");V("uart_rx",z.uartRx||"16");V("uart_tx",z.uartTx||"17");V("uart_baud",z.uartBaud||"19200");V("uart_proto",z.uartProto||"");
   const a=kvObj(c.advanced||"");for(const [key,value] of Object.entries(catalogPinDefaults)) V(key,a[key]||value);for(const [k,id] of Object.entries({dhtpin:"dhtpin",dspin:"dspin",tmode:"tmode",aif:"aif",adsch:"adsch",vin0:"vin0",vin1:"vin1",sc0:"sc0",sc1:"sc1",div:"divider",divr:"divratio",mavg:"mavg",mwin:"mwin",warm:"warm",i_dht:"i_dht",i_ds:"i_ds",i_t66:"i_t66",i_b18:"i_b18",i_be2:"i_be2",i_be6:"i_be6",i_b38:"i_b38",i_bh:"i_bh",i_ap:"i_ap",i_th:"i_th",i_gps:"i_gps"}))if(k in a)V(id,a[k]);
   $("rtcEnabled").checked=String(a.rtc||"0")==="1";
@@ -1350,6 +1360,35 @@ function refreshYFCatalogUI(){const box=$("yf_cfg");if(box)box.style.display=$("
 $("s_yfs201").addEventListener("change",()=>{applyYFProfile();refreshYFCatalogUI();});
 $("yf_count").addEventListener("input",applyYFProfile);
 
+const aquaticLabels=["PH-4502C","Solo capacitivo","TDS KS0429","Turbidez"];
+function aquaticForm(i){
+  if(!$("s_aq"+i).checked)return "-1";
+  const base="aq"+i;
+  const input=$(base+"pin").value;
+  if(i===2)return input;
+  const volts=[0,1].map(n=>$(base+"v"+n).value);
+  if(volts.every(v=>v===""))return input;
+  const values=[...volts,...[0,1].map(n=>$(base+"y"+n).value)];
+  const [v0,v1,y0,y1]=values.map(Number);
+  const maxInput=Number(input)<=3?4.096:3.1;
+  const limit=[14,100,1000,10000][i];
+  if(values.some(v=>v===""||!Number.isFinite(Number(v)))||v0<0||v1<0||
+     v0>=maxInput||v1>=maxInput||Math.abs(v0-v1)<0.00011||
+     y0<0||y1<0||y0>limit||y1>limit||y0===y1)
+    throw Error(aquaticLabels[i]+": confira os dois pontos de calibração.");
+  return [input,...values.map(v=>Number(v).toFixed(4))].join(",");
+}
+function loadAquatic(saved){
+  aquaticLabels.forEach((_,i)=>{
+    const [input,v0,v1,y0,y1]=String(saved?.[i]??"-1").split(",");
+    const base="aq"+i;
+    $("s_"+base).checked=Number(input)>=0;
+    if(Number(input)>=0)$(base+"pin").value=input;
+    if(i===2)return;
+    for(const [key,value] of Object.entries({v0,v1,y0,y1}))
+      if(value!==undefined)$(base+key).value=value;
+  });
+}
 function activeCatalogPins(gs){
   const names=new Map();
   const add=(owner,...keys)=>keys.forEach(key=>names.set(key,owner+" ("+key.toUpperCase()+")"));
@@ -1361,7 +1400,8 @@ function activeCatalogPins(gs){
   const analog=$("s_converter").checked&&!$("s_t6613").checked;
   if(analog&&$("aif").value==="1")add("ADC1","cadc");
   const wire=$("rtcEnabled").checked||["s_bmp180","s_bme280","s_bme680","s_bmp388","s_bh1750","s_tsl2561","s_apds"].some(id=>$(id).checked)||gs.some(g=>["11","25"].includes(g.if))||(analog&&$("aif").value==="2");
-  if(wire)add("I²C","isda","iscl");
+  const aquaticAds=aquaticLabels.some((_,i)=>$("s_aq"+i).checked&&Number($("aq"+i+"pin").value)<=3);
+  if(wire||aquaticAds)add("I²C","isda","iscl");
   return names;
 }
 function validateInstanceResources(){
@@ -1384,6 +1424,14 @@ function validateInstanceResources(){
   for(const [key,owner] of activeCatalogPins(gs)) reserve(catalogPinValue(key),owner);
   const adsChannels=new Set();
   if($("s_converter").checked&&!$("s_t6613").checked&&$("aif").value==="2")adsChannels.add(Number($("adsch").value));
+  aquaticLabels.forEach((name,i)=>{
+    const input=Number(aquaticForm(i).split(",")[0]);
+    if(input<0)return;
+    if(input<=3){
+      if(adsChannels.has(input))throw Error(name+": AIN"+input+" já está em uso.");
+      adsChannels.add(input);
+    }else reserve(input,name);
+  });
   for(const g of gs){
    if(g.if==="11"){
      const channel=Number(g.gpio);
@@ -1415,13 +1463,14 @@ function saveConfig(){
   const name=$("name").value.trim(),serial=$("serial").value.trim();
   if(!name||!serial){alert("Preencha Nome e Serial.");return false;}
   if(!validSerial(serial)){alert("No Serial use apenas letras, números e hífen.");return false;}
+  if(!validateRtcResources() || !validateInstanceResources())return false;
   const c={nextFlowId,nextMqId,nextDhtId,yfSlots:[...yfSlots],yfEnabled:$("s_yfs201").checked,yfCount:Number($("yf_count").value),yfDefaultModel:$("yf_model").value,name,serial,project:$("project").value.trim(),location:$("location").value.trim(),platformUrl:$("platformUrl").value.trim(),
     role:$("role").value,sendSec:parseInt($("sendSec").value,10),sync:$("syncPlatform").checked,
+    aquatic:aquaticLabels.map((_,i)=>aquaticForm(i)),
     sensors:{dht22:$("s_dht22").checked,t6613:$("s_t6613").checked,converter:$("s_converter").checked,convModel:$("conv_model").value.trim(),convQty:$("conv_qty").value,convUnit:$("conv_unit").value.trim(),uartModel:$("uart_model").value.trim(),uartQty:$("uart_qty").value.trim(),uartUnit:$("uart_unit").value.trim(),uartRx:$("uart_rx").value,uartTx:$("uart_tx").value,uartBaud:$("uart_baud").value,uartProto:$("uart_proto").value.trim(),bmp180:$("s_bmp180").checked,
     bme280:$("s_bme280").checked,bme680:$("s_bme680").checked,bmp388:$("s_bmp388").checked,
     bh1750:$("s_bh1750").checked,tsl2561:$("s_tsl2561").checked,tslAddress:Number($("tsladdr").value),apds:$("s_apds").checked,thermok:$("s_thermok").checked,
     gps:$("s_gps").checked,dsMode:parseInt($("dsMode").value,10)}};
-  if(!validateRtcResources() || !validateInstanceResources())return false;
   c.advanced=advForm();c.generics=Array.from({length:8},(_,i)=>genForm(i));c.corrections=Array.from({length:2},(_,i)=>corForm(i));
   if(!/^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec(?:[?#].*)?$/.test(c.platformUrl)){setStatus("saved","Informe uma URL válida da implantação Web App da SENS Platform (https://script.google.com/macros/s/.../exec).","err");return;}
   localStorage.setItem("sensInstallerNEXTCONVERSORREV02",JSON.stringify(c));
@@ -1563,7 +1612,7 @@ async function reopenImprovSamePort(attempt,total){
   await new Promise(r=>setTimeout(r,4200));
 }
 
-function encodeRuntime(c){const s=c.sensors||{},ds=s.dsMode||0;return [`project=${c.project||""}`,`location=${c.location||""}`,`role=${c.role||"NORMAL"}`,`url=${c.platformUrl||""}`,`send=${c.sendSec||60}`,`sync=${c.sync?1:0}`,`dht22=${s.dht22?1:0}`,`ds18=${ds>0?1:0}`,`dsMode=${ds}`,`bmp180=${s.bmp180?1:0}`,`bme280=${s.bme280?1:0}`,`bme680=${s.bme680?1:0}`,`bmp388=${s.bmp388?1:0}`,`bh1750=${s.bh1750?1:0}`,`tsl2561=${s.tsl2561?1:0}`,`tsladdr=${s.tslAddress||57}`,`apds=${s.apds?1:0}`,`thermok=${s.thermok?1:0}`,`t6613=${(s.t6613||s.converter)?1:0}`,`gps=${s.gps?1:0}`].join(";");}
+function encodeRuntime(c){const s=c.sensors||{},ds=s.dsMode||0;return [`project=${c.project||""}`,`location=${c.location||""}`,`role=${c.role||"NORMAL"}`,`url=${c.platformUrl||""}`,`send=${c.sendSec||60}`,`sync=${c.sync?1:0}`,`dht22=${s.dht22?1:0}`,`ds18=${ds>0?1:0}`,`dsMode=${ds}`,`bmp180=${s.bmp180?1:0}`,`bme280=${s.bme280?1:0}`,`bme680=${s.bme680?1:0}`,`bmp388=${s.bmp388?1:0}`,`bh1750=${s.bh1750?1:0}`,`tsl2561=${s.tsl2561?1:0}`,`tsladdr=${s.tslAddress||57}`,...aquaticLabels.map((_,i)=>`aq${i}=${c.aquatic?.[i]??"-1"}`),`apds=${s.apds?1:0}`,`thermok=${s.thermok?1:0}`,`t6613=${(s.t6613||s.converter)?1:0}`,`gps=${s.gps?1:0}`].join(";");}
 function parseRuntime(x){const o={};for(const p of (x||"").split(";")){const i=p.indexOf("=");if(i>=0)o[p.slice(0,i)]=p.slice(i+1)}return o}
 function showRuntime(x,name,serial){const r=parseRuntime(x);$("cfgName").textContent=name;$("cfgSerial").textContent=serial;$("cfgProject").textContent=r.project||"—";$("cfgLocation").textContent=r.location||"—";$("cfgPlatformUrl").textContent=r.url||"—";$("cfgRole").textContent=r.role||"—";$("cfgSend").textContent=(r.send||"—")+" s";$("cfgSync").textContent=r.sync==="1"?"SIM":"NÃO";const n=[];if(r.dht22==="1")n.push("DHT22");if(r.t6613==="1"){const sv=getSaved()?.sensors||{};n.push(sv.converter?`CONVERSOR ADS1115${sv.convModel?" — "+sv.convModel:""}`:"T6613 UART");}if(r.ds18==="1")n.push(`DS18B20(modo ${r.dsMode||"0"})`);for(const [k,l] of [["bmp180","BMP180"],["bme280","BME280"],["bme680","BME680"],["bmp388","BMP388"],["bh1750","BH1750"],["apds","APDS9960"],["thermok","Termopar K"],["gps","GPS"]])if(r[k]==="1")n.push(l);$("cfgSensors").textContent=n.length?n.join(" • "):"Nenhum sensor habilitado";}
 
@@ -1744,9 +1793,9 @@ function commitSnapshot(frames){
     if(!sec[tag+"_done"])throw new Error("Snapshot NVS incompleto: "+tag+".");
   return sec;
 }
-async function runFullConfigTransactionSerial(c,verifyName,verifySerial,serialTx,supportsTsl){
+async function runFullConfigTransactionSerial(c,verifyName,verifySerial,serialTx,supportsTsl,supportsAquatic){
   const token=fullToken();
-  const basic=encodeRuntime(c).split(";").filter(field=>supportsTsl||!/^tsl(?:2561|addr)=/.test(field)).join(";");
+  const basic=encodeRuntime(c).split(";").filter(field=>(supportsTsl||!/^tsl(?:2561|addr)=/.test(field)) && (supportsAquatic||!/^aq[0-3]=/.test(field))).join(";");
   const adv=c.advanced||advForm();
   const gs=Array.from({length:8},(_,i)=>(c.generics&&c.generics[i])||genForm(i));
   const c1=(c.corrections&&c.corrections[0])||corForm(0);
@@ -1838,8 +1887,10 @@ $("apply").onclick=async()=>{
     setStatus("cfgstatus","Improv pronto. Iniciando gravação com confirmação por leitura...");
 
     const capability=kvObj((await improv.sensFullStatus())[0]||"");
+    if(c.aquatic?.some(value=>value!=="-1")&&capability.aquatic!=="1")
+      throw new Error("Os sensores de água e solo requerem o firmware CATÁLOGO2.18.");
     if(c.sensors?.tsl2561 && capability.tsl2561!=="1")
-      throw new Error("Instale o firmware Rev.03T-CATALOGO2.17 na Etapa 2 antes de gravar a configuração.");
+      throw new Error("Instale o firmware Rev.03U-CATALOGO2.18 na Etapa 2 antes de gravar a configuração.");
     if(c.generics?.some(g=>{const slot=kvObj(g||"");return slot.if==="11"&&/^MQ-\d+$/i.test(slot.model||"");}) && capability.mqAds!=="1")
       throw new Error("MQ com ADS1115 requer o firmware Rev.03S-CATALOGO2.15.");
     if(c.generics?.some(g=>kvObj(g||"").if==="30") && capability.yfVolume!=="1")
@@ -1908,7 +1959,7 @@ $("apply").onclick=async()=>{
     await new Promise(r=>setTimeout(r,900));
     serialTx=new SensConfigSerial15B(port,console.log);
     await serialTx.open();
-    const tx=await runFullConfigTransactionSerial(c,verifyName,verifySerial,serialTx,capability.tsl2561==="1");
+    const tx=await runFullConfigTransactionSerial(c,verifyName,verifySerial,serialTx,capability.tsl2561==="1",capability.aquatic==="1");
     await serialTx.close();
 
     // Espelho da configuração confirmada pelo COMMIT/fingerprint.
@@ -2153,6 +2204,30 @@ function installWiringHelp(){
       }
       case "rtcWiring":
         return [diagram("DS3231","ds3231.webp",i2c(),"Confira a alimentação do módulo RTC e o nível dos pull-ups do barramento.")];
+      case "s_aq0": {
+        const input=Number($("aq0pin").value);
+        const signal="PO → ";
+        const route=input<=3?[signal+"AIN"+input+" do ADS1115",...i2c()]:[signal+"GPIO"+input,"GND comum"];
+        return [diagram("PH-4502C","ph-4502c.jpg",route,"Use PO e GND. O módulo usa 5 V e PO pode chegar a 5 V. Instale um divisor antes do ADC, inclusive com ADS1115 a 3,3 V.")];
+      }
+      case "s_aq1": {
+        const input=Number($("aq1pin").value);
+        const signal="AO → ";
+        const route=input<=3?[signal+"AIN"+input+" do ADS1115",...i2c()]:[signal+"GPIO"+input,"GND comum"];
+        return [diagram("Solo capacitivo","solo-capacitivo.jpg",route,"O desenho do fabricante usa Arduino. No ESP32, use a entrada indicada acima. Calibre no substrato seco e úmido.")];
+      }
+      case "s_aq2": {
+        const input=Number($("aq2pin").value);
+        const signal="A → ";
+        const route=input<=3?[signal+"AIN"+input+" do ADS1115",...i2c()]:[signal+"GPIO"+input,"GND comum"];
+        return [diagram("TDS KS0429","tds-ks0429.jpg",route,"O desenho do fabricante usa Arduino. Para a curva do KS0429, use a saída analógica de até 2,3 V, sem divisor. A curva usa a referência de 25 °C.")];
+      }
+      case "s_aq3": {
+        const input=Number($("aq3pin").value);
+        const signal="A → ";
+        const route=input<=3?[signal+"AIN"+input+" do ADS1115",...i2c()]:[signal+"GPIO"+input,"GND comum"];
+        return [diagram("Turbidez","turbidez.jpg",route,"Selecione a saída analógica A. Instale um divisor antes do ADC. O desenho do fabricante usa Arduino.")];
+      }
       case "s_tsl2561":
         return [diagram("TSL2561","tsl2561.jpg",i2c(),"Referência de ligação para TSL2561 em I²C. Confira os pinos, o endereço e a alimentação do seu módulo.")];
       default:
